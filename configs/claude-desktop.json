@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "offmedian": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://offmedian.com/mcp",
+        "--header",
+        "Authorization: Bearer ${OFFMEDIAN_API_KEY}"
+      ],
+      "env": {
+        "OFFMEDIAN_API_KEY": "om_live_YOUR_PERSONAL_KEY"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.offmedian/offmedian-mcp",
+  "title": "OffMedian",
+  "description": "Bilingual (EN+ZH) X outlier radar, 30d/60d/90d creator baselines, rising topics, and AI perks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://offmedian.com/agent",
+  "repository": {
+    "url": "https://github.com/offmedian/offmedian-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://offmedian.com/logo512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://offmedian.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Personal API key (Bearer om_live_<48_hex_chars>) created at https://offmedian.com/agent",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer om_live_..."
+        }
+      ]
+    }
+  ]
+}
