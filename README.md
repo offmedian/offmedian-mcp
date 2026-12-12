@@ -89,9 +89,9 @@ Or copy [`skills/offmedian-x-intelligence/SKILL.md`](skills/offmedian-x-intellig
 
 ---
 
-## Included MCP Tools (9 Read-Only Tools)
+## Included MCP Tools (10 Read-Only Tools)
 
-All 9 tools carry `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`. Default `verbosity` is `"compact"` (Markdown + `structuredContent` with `observedAt`, `evidenceId`, `sourceUrls`, `limitations`, `gaps`). Untrusted external X text, quotes, and bios are fenced between `[UNTRUSTED_EXTERNAL_X_CONTENT_START]` and `[UNTRUSTED_EXTERNAL_X_CONTENT_END]`.
+All tools carry `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`. Default `verbosity` is `"compact"` (Markdown + `structuredContent` with `observedAt`, `evidenceId`, `sourceUrls`, `limitations`, `gaps`). Untrusted external X text, quotes, and bios are fenced between `[UNTRUSTED_EXTERNAL_X_CONTENT_START]` and `[UNTRUSTED_EXTERNAL_X_CONTENT_END]`.
 
 - `get_hot_posts`: Filter 24h/7d/30d breakout X posts and full threads by domain, sub-sector, source language (`all|en|zh|ja|ko`), playbook archetype, or sort (`hot|outlier|bookmarkRate|latest`).
 - `get_rising_topics`: Fetch clustered rising topics, domain/sub-sector mindshare, and EN-to-ZH `signalLag` windows (`signedLagHours`, `en_leading`, `leadEnPost`).
@@ -101,6 +101,7 @@ All 9 tools carry `readOnlyHint: true`, `destructiveHint: false`, `idempotentHin
 - `match_creators`: Match a collaboration brief or product description to indexed X creators and inspect match rationales.
 - `list_perks`: Find active AI model credits, dev tools, cloud grants, creator tools, and hackathons tracked from X.
 - `list_opportunities`: Track hiring roles, early-access product launches, and grants/funding sourced from X posts.
+- `list_ai_works`: Find AI-generated games, images, and videos shared on X. Set `prompt` to `true` to require original prompt text or `playable` to `true` to find interactive demos.
 - `resolve_date_range`: Convert date presets (`today`, `yesterday`, `7d`, `30d`, `this_week`) into canonical UTC `YYYY-MM-DD` date ranges.
 
 ## Included MCP Resources (3 Resources)

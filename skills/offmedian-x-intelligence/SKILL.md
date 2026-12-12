@@ -34,6 +34,7 @@ OffMedian is a bilingual (English canonical `/`, Simplified Chinese mirror `/zh/
   - `match_creators(description, domain, lang, minFollowers, maxFollowers, activeDays, minMedianViews, hasContact, sharesExternalTools, limit, verbosity)`
   - `list_perks(category, origin, sort, hasPromo, showExpired, q, verbosity)`
   - `list_opportunities(kind, domain, subDomain, region, remoteOnly, hasCompensation, showExpired, q, limit, cursor, verbosity)`
+  - `list_ai_works(kind, tool, q, sort, lang, role, prompt, playable, limit, verbosity)`
   - `resolve_date_range(preset)` (`today` | `yesterday` | `7d` | `30d` | `this_week`)
 - Resources:
   - `offmedian://domains` (`application/json`) — 6 domains and 24 sub-sectors
