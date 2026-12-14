@@ -1,17 +1,19 @@
 # OffMedian MCP Server & X Intelligence Skill
 
-> Official read-only Streamable HTTP MCP server (`io.github.offmedian/offmedian-mcp`) and installable `offmedian-x-intelligence` Agent Skill for **Claude Code, Claude Desktop, Cursor, Codex, Antigravity, Windsurf, and Cline**.
+> Official read-only Streamable HTTP MCP server (`io.github.offmedian/offmedian-mcp`) and installable `offmedian-x-intelligence` Agent Skill for **Grok Bot, Meta Muse, Claude Code, Claude Desktop, Cursor, Codex, Antigravity, Windsurf, and Cline**.
 
-Connect your coding and research agents to live bilingual (EN + ZH) X intelligence from **[OffMedian](https://offmedian.com)**: 24h/7d/30d outlier posts ranked against progressive 30d/60d/90d creator reach baselines, cross-language EN-to-ZH signal lag clusters across 6 domains and 24 sub-sectors, 9-dimensional creator profiles with Personalized PageRank authority, daily UTC signal digests, AI/developer perks, and X-sourced opportunities.
+Connect your coding, social, and research agents to live bilingual (EN + ZH) X intelligence from **[OffMedian](https://offmedian.com)**: 24h/7d/30d outlier posts ranked against progressive 30d/60d/90d creator reach baselines, cross-language EN-to-ZH signal lag clusters across 6 domains and 24 sub-sectors, 9-dimensional creator profiles with Personalized PageRank authority, daily UTC signal digests, AI/developer perks, X-sourced opportunities, and event-driven `post.breakout` webhooks.
 
 - **Website**: <https://offmedian.com> ([中文](https://offmedian.com/zh))
 - **Hosted MCP endpoint**: `https://offmedian.com/mcp` (`POST` Streamable HTTP JSON-RPC 2.0; `GET` returns public capabilities metadata)
 - **API & MCP Setup Hub (Personal Keys)**: <https://offmedian.com/agent>
+- **Viral Alerts Webhooks (`post.breakout`)**: <https://offmedian.com/library>
 - **Server Card**: <https://offmedian.com/.well-known/mcp/server-card.json>
 - **Hosted SKILL.md**: <https://offmedian.com/skill.md>
 - **Auth Spec**: <https://offmedian.com/auth.md>
 - **llms.txt**: <https://offmedian.com/llms.txt>
 - **OpenAPI 3.1**: <https://offmedian.com/openapi.json>
+- **Public Feeds (Zero Auth)**: [`/daily/feed.json`](https://offmedian.com/daily/feed.json) · [`/feed.json`](https://offmedian.com/feed.json) · [`/daily/feed.xml`](https://offmedian.com/daily/feed.xml)
 - **Methodology & Null-Honesty**: <https://offmedian.com/methodology>
 - **Operator & Legal**: [About](https://offmedian.com/about) · [Pricing](https://offmedian.com/pricing) · [Terms](https://offmedian.com/terms) · [Privacy](https://offmedian.com/privacy)
 
@@ -21,13 +23,63 @@ Connect your coding and research agents to live bilingual (EN + ZH) X intelligen
 
 1. Sign in at <https://offmedian.com/agent> (Google OAuth or 6-digit email verification code).
 2. Create a personal API key (`om_live_<48_hex_chars>`). Keys are stored server-side as SHA-256 digests and can be revoked anytime at `/agent`.
-3. Pass `Authorization: Bearer om_live_...` on `POST https://offmedian.com/mcp` (and `GET https://offmedian.com/api/v1/*`).
+3. Pass `Authorization: Bearer om_live_...` on `POST https://offmedian.com/mcp` (and authenticated `/api/v1/*` endpoints).
 
-Free accounts include 1 active key (`30 req/day`, `400 req/month`, `24h`/`7d` windows, compact payloads); Pro accounts unlock 5 keys (`1,000 req/day`, `20,000 req/month`, `30d` window, full payloads, and cursor pagination). Non-billable MCP control methods (`initialize`, `ping`, `tools/list`, `resources/list`, static `offmedian://domains` and `offmedian://methodology`, and `resolve_date_range`) do not deduct quotas. See <https://offmedian.com/auth.md> for full rate-limit details.
+Free accounts include 1 active key (`30 req/day`, `400 req/month`, `24h`/`7d` windows, compact payloads); Pro accounts unlock 5 keys (`1,000 req/day`, `20,000 req/month`, `30d` window, full payloads, cursor pagination, and 10 active Viral Alerts rules including HTTP Webhooks). Public syndication feeds (`/daily/feed.json`, `/feed.json`, `/daily/feed.xml`) and `Accept: text/markdown` routes require zero authentication. Non-billable MCP control methods (`initialize`, `ping`, `tools/list`, `resources/list`, static `offmedian://domains` and `offmedian://methodology`, `resolve_date_range`, and ETag `304 Not Modified`) do not deduct quotas. See <https://offmedian.com/auth.md> for full rate-limit details.
 
 ---
 
 ## Quick Start
+
+### Grok Bot (Streamable HTTP MCP + `post.breakout` Webhooks)
+
+Pair Grok Bot's native live X timeline search with OffMedian's quantitative baselines and event-driven breakout triggers:
+
+1. **Connect Streamable HTTP MCP** (`POST https://offmedian.com/mcp`) with your personal `om_live_` Bearer key (template: [`configs/grok-bot.json`](configs/grok-bot.json)):
+
+```json
+{
+  "mcpServers": {
+    "offmedian": {
+      "type": "http",
+      "url": "https://offmedian.com/mcp",
+      "headers": {
+        "Authorization": "Bearer om_live_YOUR_PERSONAL_KEY"
+      }
+    }
+  }
+}
+```
+
+2. **Pair `/library` Viral Alerts Webhooks**: Configure `post.breakout` rules at <https://offmedian.com/library> (scoped to followed creators, any of the 6 domains, or specific `@handle` targets). Generic HTTP webhooks send `POST` JSON with:
+   - `X-OffMedian-Event: post.breakout`
+   - `X-OffMedian-Event-Key: signal_alert:<tweetId>`
+   - `X-OffMedian-Signature: sha256=<HMAC-SHA256(secret, rawBody) hex>` (when a signing secret is set)
+3. **Optional HMAC Relay for Bearer-Protected Receivers**: If your inbound Grok Bot endpoint requires a custom `Authorization: Bearer` header, deploy [`examples/grok-bot-webhook-relay.ts`](examples/grok-bot-webhook-relay.ts) as a lightweight Cloudflare Worker to verify `X-OffMedian-Signature`, deduplicate via `X-OffMedian-Event-Key`, and forward with your target Bearer header.
+
+Full walkthrough: [Connect OffMedian to Grok Bot: Automated X Viral Alerts & Creator Baselines](https://offmedian.com/guides/connect-offmedian-to-grok-bot-x-viral-alerts) ([中文](https://offmedian.com/zh/guides/connect-offmedian-to-grok-bot-x-viral-alerts)).
+
+### Meta Muse (Zero-Auth Feeds & Markdown + Secure VM REST)
+
+Meta Muse integrates with OffMedian via two verified paths:
+
+1. **Zero-Auth Quick Start (Feeds + `Accept: text/markdown`)**:
+   - JSON Feed 1.1: <https://offmedian.com/daily/feed.json> and `https://offmedian.com/feed.json?window=24h&domain=ai&lang=all&limit=20`
+   - RSS 2.0: <https://offmedian.com/daily/feed.xml>
+   - Clean Markdown snapshots on any public route with `Accept: text/markdown` (`/daily`, `/topics`, `/creators`, `/domains/ai`, and `/zh/*` mirrors)
+2. **Authenticated Secure VM / Custom Connector (`/skill.md` + `/openapi.json` + `/api/v1/*`)**:
+   - Store `OFFMEDIAN_API_KEY` (`om_live_...` from <https://offmedian.com/agent>) in Meta Muse's secret environment.
+   - Provide <https://offmedian.com/skill.md> and <https://offmedian.com/openapi.json> for schema discovery, and run [`examples/meta-muse-daily-brief.py`](examples/meta-muse-daily-brief.py) (zero external dependencies; Python 3 stdlib only):
+
+```bash
+# Zero-auth digest check (fetches /daily/feed.json only)
+python3 examples/meta-muse-daily-brief.py
+
+# Full Secure VM brief (/daily/feed.json + /api/v1/hot-posts + /api/v1/topics en_leading)
+OFFMEDIAN_API_KEY="om_live_YOUR_PERSONAL_KEY" python3 examples/meta-muse-daily-brief.py --domain ai --limit 10
+```
+
+Full walkthrough: [Automate Daily X Trend & KOL Research in Meta Muse with OffMedian API & Feeds](https://offmedian.com/guides/automate-x-research-meta-muse-bot) ([中文](https://offmedian.com/zh/guides/automate-x-research-meta-muse-bot)).
 
 ### Claude Code
 
@@ -109,6 +161,27 @@ All tools carry `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint:
 - `offmedian://domains` (`application/json`): Canonical 6 domains (`ai`, `tech`, `indie`, `growth`, `finance`, `web3`) and 24 sub-sectors.
 - `offmedian://methodology` (`text/markdown`): Progressive 30d/60d/90d baseline, `0.25x` reciprocal-damped PageRank, EN-to-ZH signal lag, and strict null-preservation rules.
 - `offmedian://freshness` (`application/json`): Live tracked creator count and latest observation timestamp.
+
+---
+
+## Guides & Runnable Examples
+
+### Bilingual Integration Guides
+
+- [Connect OffMedian to Grok Bot: Automated X Viral Alerts & Creator Baselines](https://offmedian.com/guides/connect-offmedian-to-grok-bot-x-viral-alerts) ([中文](https://offmedian.com/zh/guides/connect-offmedian-to-grok-bot-x-viral-alerts))
+- [Automate Daily X Trend & KOL Research in Meta Muse with OffMedian API & Feeds](https://offmedian.com/guides/automate-x-research-meta-muse-bot) ([中文](https://offmedian.com/zh/guides/automate-x-research-meta-muse-bot))
+- [Grok Bot vs. Meta Muse vs. Claude Code for X Intelligence Automation](https://offmedian.com/guides/grok-bot-vs-meta-muse-vs-claude-code-x-automation) ([中文](https://offmedian.com/zh/guides/grok-bot-vs-meta-muse-vs-claude-code-x-automation))
+- [API & MCP Setup Hub (`/agent`)](https://offmedian.com/agent) · [Viral Alerts (`/library`)](https://offmedian.com/library)
+
+### Repository Files
+
+- [`configs/grok-bot.json`](configs/grok-bot.json) — Streamable HTTP MCP config template for Grok Bot
+- [`configs/claude-code.md`](configs/claude-code.md) — Claude Code CLI & `.mcp.json` setup
+- [`configs/cursor.json`](configs/cursor.json) — Cursor `.cursor/mcp.json` template
+- [`configs/claude-desktop.json`](configs/claude-desktop.json) — Claude Desktop `mcp-remote` config
+- [`examples/grok-bot-webhook-relay.ts`](examples/grok-bot-webhook-relay.ts) — Cloudflare Worker HMAC-SHA256 verifier, `X-OffMedian-Event-Key` deduplicator, and Bearer relay for `/library` `post.breakout` webhooks
+- [`examples/meta-muse-daily-brief.py`](examples/meta-muse-daily-brief.py) — Zero-dependency Python 3 Secure VM script combining `/daily/feed.json`, `/api/v1/hot-posts`, and `/api/v1/topics` (`en_leading`)
+- [`skills/offmedian-x-intelligence/SKILL.md`](skills/offmedian-x-intelligence/SKILL.md) — Installable Agent Skill synced with <https://offmedian.com/skill.md>
 
 ---
 

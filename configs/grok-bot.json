@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "offmedian": {
+      "type": "http",
+      "url": "https://offmedian.com/mcp",
+      "headers": {
+        "Authorization": "Bearer om_live_YOUR_PERSONAL_KEY"
+      }
+    }
+  }
+}
