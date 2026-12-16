@@ -2,7 +2,7 @@
 name: x-outlier-signal-radar
 description: Find viral X (Twitter) outlier posts, high-bookmark threads, rising topic clusters, and EN-to-ZH cross-language signal lag across AI, tech, indie, growth, finance, and web3 using OffMedian (X 爆款雷达, 跨语区趋势, 收藏率长推). Use when researching what is breaking out on X right now, spotting English narratives before Chinese X catches up, extracting reusable thread hooks, or triaging viral alerts.
 license: MIT
-compatibility: Works with OffMedian Streamable HTTP MCP (https://offmedian.com/mcp), REST /api/v1/*, or zero-auth JSON/RSS feeds (/daily/feed.json, /feed.json, /daily/feed.xml) and Accept: text/markdown routes.
+compatibility: "Works with OffMedian Streamable HTTP MCP (https://offmedian.com/mcp), REST /api/v1/*, or zero-auth JSON/RSS feeds (/daily/feed.json, /feed.json, /daily/feed.xml) and Markdown negotiation routes."
 metadata:
   author: offmedian
   version: "1.0.0"

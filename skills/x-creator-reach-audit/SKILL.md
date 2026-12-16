@@ -2,7 +2,7 @@
 name: x-creator-reach-audit
 description: Audit X (Twitter) KOL real reach, 30d/60d/90d median views, follower-tier reach efficiency, 0.25x reciprocal-damped PageRank authority, and engagement quality before sponsorship or outreach using OffMedian (KOL 背调, 真实曝光评估, 创作者筛选, 赞助尽调). Use when vetting influencers, comparing creators in a niche, checking whether views are organic, or building an outreach shortlist.
 license: MIT
-compatibility: Works with OffMedian Streamable HTTP MCP (https://offmedian.com/mcp), REST /api/v1/creators*, or public /audit and /kol/{handle} pages (Accept: text/markdown).
+compatibility: "Works with OffMedian Streamable HTTP MCP (https://offmedian.com/mcp), REST /api/v1/creators*, or public /audit and /kol/{handle} pages."
 metadata:
   author: offmedian
   version: "1.0.0"

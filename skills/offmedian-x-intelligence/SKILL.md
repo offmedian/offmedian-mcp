@@ -2,7 +2,7 @@
 name: offmedian-x-intelligence
 description: Read-only bilingual (EN + ZH) X outlier radar, rising topic clusters, creator 30d/60d/90d reach baselines, daily digests, AI works showcase, developer perks, and X opportunities via Markdown negotiation, REST /api/v1/*, and Streamable HTTP /mcp.
 license: MIT
-compatibility: Needs outbound HTTPS to https://offmedian.com/mcp or https://offmedian.com/api/v1/* with a personal om_live_ Bearer key from https://offmedian.com/agent.
+compatibility: "Needs outbound HTTPS to https://offmedian.com/mcp or https://offmedian.com/api/v1/* with a personal om_live_ Bearer key from https://offmedian.com/agent."
 metadata:
   author: offmedian
   version: "1.2.0"
