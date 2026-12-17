@@ -1,5 +1,7 @@
 # OffMedian MCP Server & X Intelligence Skills
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-offmedian-offmedian-mcp-7ea78ff2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-offmedian-offmedian-mcp-7ea78ff2)
+
 > Official read-only Streamable HTTP MCP server (`io.github.offmedian/offmedian-mcp`) and installable Agent Skills (`offmedian-x-intelligence`, `x-outlier-signal-radar`, `x-creator-reach-audit`) for **Grok Bot, Meta Muse, Claude Code, Claude Desktop, Cursor, Codex, Antigravity, Windsurf, and Cline**.
 
 Connect your coding, social, and research agents to live bilingual (EN + ZH) X intelligence from **[OffMedian](https://offmedian.com)**: 24h/7d/30d outlier posts ranked against progressive 30d/60d/90d creator reach baselines, cross-language EN-to-ZH signal lag clusters across 6 domains and 24 sub-sectors, 9-dimensional creator profiles with Personalized PageRank authority, daily UTC signal digests, AI works showcase, AI/developer perks, X-sourced opportunities, and event-driven `post.breakout` webhooks.
